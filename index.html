@@ -284,6 +284,14 @@ input:checked+.rcm{opacity:1;filter:none}
 .hmsg{margin-top:10px;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--ac) 12%,transparent);font-size:14px;font-weight:600}
 .hbd{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.hbd span{min-width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border:1.5px dashed var(--ln);color:var(--mu)}.hbd span.on{background:var(--ac);border:0;color:#fff;box-shadow:0 2px 10px color-mix(in srgb,var(--ac) 45%,transparent)}.hbd span.was{border:1.5px solid var(--ac);color:var(--ac)}
 .hob{display:flex;gap:8px;margin-top:10px}.hob .chip{flex:1;justify-content:center;text-align:center;padding:9px 6px}
+.fbk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.fbk .card{margin:0;cursor:pointer;padding:14px}.fbk h2{font-size:16px}
+.fbk .st{cursor:pointer;margin:0}
+.fbc{display:flex;flex-direction:column}.fbh{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:8px}.fbh span:last-child{color:var(--mu)}
+.fbl{font-size:12px}.fbn{font-size:21px;font-weight:800;margin:2px 0 8px;letter-spacing:-.3px}.fbs{font-size:12px;line-height:1.45}
+.fbt{height:4px;border-radius:4px;background:color-mix(in srgb,var(--mu) 18%,transparent);overflow:hidden;margin-bottom:8px}.fbt div{height:100%;border-radius:4px;background:color-mix(in srgb,var(--mu) 55%,transparent)}
+.fbdone{font-size:15px;font-weight:600;color:color-mix(in srgb,var(--ok) 75%,var(--mu));margin:6px 0 4px}
+.fit{display:flex;align-items:center;gap:16px}.fring{width:92px;height:92px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center}.fring span{width:70px;height:70px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}.fring b{font-size:19px}.fring small{font-size:10px;color:var(--mu)}
+.fleft{font-size:30px;font-weight:800;letter-spacing:-.5px;margin:2px 0 4px}
 html,body{overscroll-behavior-y:none}
 [data-nav=bar] nav{transition:none!important;-webkit-backface-visibility:hidden;backface-visibility:hidden;contain:layout paint}
 .kb nav,.kb #fab{visibility:hidden!important}
@@ -355,7 +363,7 @@ let lastTab;
 function R(){if(booting)return;applyLook();if(S.ach==null&&cloudReady&&cf().achOn)initAch();autoPay();const enterWk=tab==='wk'&&lastTab!=='wk';if(enterWk&&!wkTarget)wk=mon(NOW());const changed=tab!==lastTab,prevTab=lastTab;lastTab=tab;setTimeout(()=>{const a=document.querySelector('nav button.on');if(a)a.scrollIntoView({block:'nearest'})},0);
 {const g=grpOf(tab);if(SUB[g])lastSub[g]=tab}
 document.querySelectorAll('nav button').forEach(b=>{b.onclick=()=>goG(b.dataset.t);b.classList.toggle('on',b.dataset.t===grpOf(tab));b.style.display=cf().hideTabs[b.dataset.t]&&b.dataset.t!==grpOf(tab)?'none':'';const q=navInfo(b.dataset.t);b.innerHTML='<span>'+(q.ic&&IP[b.dataset.t]?ico(b.dataset.t,20):esc(q.e))+'</span>'+esc(q.n)});{const nv=document.querySelector('nav');ord().forEach(t=>{const b=nv.querySelector('button[data-t="'+t+'"]');if(b)nv.appendChild(b)})}
-const VW={tod:Tod2,hab:Hab2,fin:Fin,hea:Hea,tsk:Tsk,wk:Wk,goal:Goals,pay:()=>{payTab=0;return Pay()},dbt:()=>{payTab=1;return Pay()},wish:()=>sec(2),bk:()=>sec(3),set:Sett,sob:Sob,rcp:Rcp};if(!VW[tab])tab='tod';
+const VW={tod:Tod2,hab:Hab2,fin:FinO,hea:Hea,tsk:Tsk,wk:Wk,goal:Goals,exp:()=>FinK('e'),inc:()=>FinK('i'),pay:()=>{payTab=0;return Pay()},dbt:()=>{payTab=1;return Pay()},wish:()=>sec(2),bk:()=>sec(3),set:Sett,sob:Sob,rcp:Rcp};if(!VW[tab])tab='tod';
 $('#v').innerHTML=subBar()+VW[tab]();
 {const v=$('#v');v.classList.remove('anim','dr','dl');if(changed){void v.offsetWidth;v.classList.add('anim');if(prevTab){const F=flatT();v.classList.add(F.indexOf(tab)>=F.indexOf(prevTab)?'dr':'dl')}}}
 {const sb=document.getElementById('stabs');if(sb)sb.scrollLeft=stabX}
@@ -374,11 +382,11 @@ const cats=Object.entries(by).sort((a,b)=>b[1]-a[1]);
 let acc=0;
 const stops=cats.map(([c,v],i)=>{const s=acc/exp*100;acc+=v;return`${P[i%P.length]} ${s}% ${acc/exp*100}%`}).join(',');
 const bal=inc-exp;
-return`<h1>Финансы</h1>
+return`<h1>Обзор</h1>
 <div class="row" style="margin-bottom:12px">${mpick()}</div>
 <div class="g3">
-<div class="st"><span class="mu">Доходы</span><b style="color:var(--ok)">${m(inc)}</b></div>
-<div class="st"><span class="mu">Расходы</span><b style="color:var(--bad)">${m(exp)}</b></div>
+<div class="st" onclick="go('inc')" style="cursor:pointer"><span class="mu">Доходы ›</span><b style="color:var(--ok)">${m(inc)}</b></div>
+<div class="st" onclick="go('exp')" style="cursor:pointer"><span class="mu">Расходы ›</span><b style="color:var(--bad)">${m(exp)}</b></div>
 <div class="st"><span class="mu">Остаток</span><b style="color:${bal<0?'var(--bad)':'var(--tx)'}">${m(bal)}</b></div>
 </div>
 ${sum('Итог месяца',Math.max(0,bal),exp,'Осталось','Потрачено',m)}
@@ -395,6 +403,43 @@ ${cf().budgetOn?`<div class="card"><h2>Бюджет по категориям</h
 <div class="card"><h2>Операции</h2>
 ${it.length?it.map(t=>`<div class="tx"><div><b>${esc(t.c)}</b> <span class="mu">${t.d.slice(8)}.${t.d.slice(5,7)} ${esc(t.n||'')}</span></div><div><b style="color:${t.k==='i'?'var(--ok)':'var(--tx)'}">${t.k==='i'?'+':'−'}${mc(t.a,t.cu||cf().baseCur||'RSD')}</b><i class="x" onclick="delTx(${t.id})">×</i></div></div>`).join(''):'<p class="mu">Пока пусто.</p>'}</div>`;
 }
+// ---- Деньги: отдельные вкладки «Расход» и «Доход» ----
+function FinK(k){const it=S.tx.filter(t=>t.k===k&&t.d.startsWith(ym)).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);let tot=0,by={};it.forEach(t=>{const a=cv(t);tot+=a;by[t.c]=(by[t.c]||0)+a});
+const cats=Object.entries(by).sort((a,b)=>b[1]-a[1]),L=k==='i'?INC:EXP,E=k==='e';let acc=0;const stops=cats.map(([c,v],i)=>{const s=acc/tot*100;acc+=v;return`${P[i%P.length]} ${s}% ${acc/tot*100}%`}).join(',');
+const pm=(()=>{const[y,mo]=ym.split('-').map(Number),d=new Date(y,mo-2,1),p=iso(d).slice(0,7);let s=0;S.tx.forEach(t=>{if(t.k===k&&t.d.startsWith(p))s+=cv(t)});return s})();
+const df=pm?Math.round((tot-pm)/pm*100):null;
+return`<h1>${E?'Расход':'Доход'}</h1>
+<div class="row" style="margin-bottom:12px">${mpick()}</div>
+<div class="card" style="text-align:center"><div class="mu">${E?'Потрачено':'Получено'} за месяц</div><div style="font-size:34px;font-weight:800;margin:4px 0;color:${E?'var(--bad)':'var(--ok)'}">${E?'−':'+'}${m(tot)}</div>${df!=null?`<div class="mu" style="font-size:13px">${df>0?'▲':df<0?'▼':'='} ${Math.abs(df)}% к прошлому месяцу</div>`:''}</div>
+<button class="btn" style="width:100%;padding:13px;font-size:16px;margin-bottom:12px" onclick="addOpen('fin${k}')">＋ Добавить ${E?'расход':'доход'}</button><template id="tpl-fin${k}"><form onsubmit="addTx(event);addClose()">
+<select name="c">${L.map(c=>`<option value="${k}:${c}">${c}</option>`).join('')}</select>
+<input type="number" name="a" placeholder="Сумма" inputmode="decimal" step="any" required>
+<select name="cu">${['RSD','EUR','RUB'].map(x=>`<option value="${x}"${x===(cf().baseCur||'RSD')?' selected':''}>${CUR[x]}</option>`).join('')}</select>
+<input type="date" name="d" value="${iso(NOW())}">
+<input type="text" name="n" placeholder="Заметка">
+<button class="btn" style="flex-basis:100%;padding:12px">Добавить</button></form></template>
+${tot?`<div class="card"><h2>${E?'Куда уходят деньги':'Откуда приходят деньги'}</h2>${E?`<div class="donut" style="margin:4px auto 10px;background:conic-gradient(${stops})"><span>${m(tot)}</span></div>`:''}${cats.map(([c,v],i)=>`<div style="margin:14px 0"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="display:flex;align-items:center;gap:8px;min-width:0"><i style="width:10px;height:10px;border-radius:50%;flex:none;background:${P[i%P.length]}"></i>${esc(c)}</span><span style="white-space:nowrap"><b>${m(v)}</b> <span class="mu">${Math.round(v/tot*100)}%</span></span></div><div class="bar" style="margin-top:6px"><div style="width:${v/tot*100}%;background:${P[i%P.length]}"></div></div></div>`).join('')}</div>`:''}
+<div class="card"><h2>${E?'Расходы':'Доходы'}</h2>
+${it.length?it.map(t=>`<div class="tx"><div><b>${esc(t.c)}</b> <span class="mu">${t.d.slice(8)}.${t.d.slice(5,7)} ${esc(t.n||'')}</span></div><div><b style="color:${E?'var(--tx)':'var(--ok)'}">${E?'−':'+'}${mc(t.a,t.cu||cf().baseCur||'RSD')}</b><i class="x" onclick="delTx(${t.id})">×</i></div></div>`).join(''):`<div class="mu" style="text-align:center;padding:10px">${ill('fin')}${E?'Расходов':'Доходов'} в этом месяце нет. Нажмите «＋ Добавить ${E?'расход':'доход'}».</div>`}</div>`}
+function finBlocks(){const ym0=iso(NOW()).slice(0,7),MN=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'][+ym0.slice(5)-1];
+const P0=S.pay||[],need=P0.reduce((a,p)=>a+dcv(p.a,p.c),0),paid=P0.reduce((a,p)=>a+(p.paid===ym0?dcv(p.a,p.c):(p.pp&&p.pp.ym===ym0?dcv(p.pp.a,p.c):0)),0),pl=Math.max(0,need-paid),pp=need?Math.min(100,paid/need*100):0,np=P0.filter(p=>p.paid!==ym0).length;
+const D=(S.debts||[]).filter(d=>dbtRem(d)>0),rem=D.reduce((a,d)=>a+dcv(dbtRem(d),d.cu),0),tot=D.reduce((a,d)=>a+dcv(dbtTot(d),d.cu),0),dp=tot?Math.min(100,(tot-rem)/tot*100):0;
+const nx=D.filter(d=>d.reg&&d.regPaid!==ym0).map(d=>({d,k:dl(d.reg.day)})).sort((a,b)=>a.k-b.k)[0];
+const pw=n=>n%10===1&&n%100!==11?'платёж':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'платежа':'платежей';
+return`<div class="fbk"><div class="card fbc" onclick="go('pay')"><div class="fbh"><span>Платежи · ${MN}</span><span>›</span></div>${P0.length?(pl>0?`<div class="mu fbl">Осталось оплатить</div><div class="fbn">${m(pl)}</div><div class="fbt"><div style="width:${pp}%"></div></div><div class="mu fbs">Оплачено ${m(paid)} из ${m(need)}<br>Ещё ${np} ${pw(np)}</div>`:`<div class="fbdone">✓ Всё оплачено</div><div class="mu fbs">${m(need)} за ${MN}</div>`):'<div class="mu fbs" style="margin-top:8px">Нет платежей. Нажмите, чтобы добавить.</div>'}</div>
+<div class="card fbc" onclick="go('dbt')"><div class="fbh"><span>Долги</span><span>›</span></div>${D.length?`<div class="mu fbl">Осталось вернуть</div><div class="fbn">${m(rem)}</div><div class="fbt"><div style="width:${dp}%"></div></div><div class="mu fbs">Погашено ${Math.round(dp)}% · активных: ${D.length}${nx?`<br>${esc(nx.d.who)}: ${nx.k===0?'сегодня':nx.k===1?'завтра':'через '+nx.k+' '+plD(nx.k)}`:''}</div>`:'<div class="fbdone">✓ Долгов нет</div>'}</div></div>`}
+function FinO(){const it=S.tx.filter(t=>t.d.startsWith(ym));let inc=0,exp=0,by={};it.forEach(t=>{const a=cv(t);if(t.k==='i')inc+=a;else{exp+=a;by[t.c]=(by[t.c]||0)+a}});
+const cats=Object.entries(by).sort((a,b)=>b[1]-a[1]);let acc=0;const stops=cats.map(([c,v],i)=>{const s=acc/exp*100;acc+=v;return`${P[i%P.length]} ${s}% ${acc/exp*100}%`}).join(',');
+const bal=inc-exp,pct=inc?Math.min(100,Math.round(exp/inc*100)):(exp?100:0),rc=bal<0?'var(--bad)':'var(--ok)';
+return`<h1>Обзор</h1>
+<div class="row" style="margin-bottom:12px">${mpick()}</div>
+<div class="card fit"><div class="fring" style="background:conic-gradient(${pct>=100?'var(--bad)':'var(--ac)'} 0 ${pct}%,color-mix(in srgb,var(--mu) 18%,transparent) 0)"><span><b>${pct}%</b><small>потрачено</small></span></div><div style="min-width:0;flex:1"><div class="mu" style="font-size:13px">Итог месяца · осталось</div><div class="fleft" style="color:${rc}">${bal<0?'−':''}${m(Math.abs(bal))}</div><div class="mu" style="font-size:13px;line-height:1.4">Потрачено ${m(exp)}${inc?` из ${m(inc)} дохода`:''}</div></div></div>
+<div class="fbk"><div class="st" onclick="go('inc')"><span class="mu">Доходы ›</span><b style="color:var(--ok)">+${m(inc)}</b></div><div class="st" onclick="go('exp')"><span class="mu">Расходы ›</span><b>−${m(exp)}</b></div></div>
+${finBlocks()}
+<div class="card" onclick="go('exp')" style="cursor:pointer"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Куда уходят деньги</h2><span class="mu">›</span></div>
+${exp?`<div class="donut" style="margin:14px auto 10px;background:conic-gradient(${stops})"><span>${m(exp)}</span></div>${cats.map(([c,v],i)=>`<div style="margin:14px 0"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="display:flex;align-items:center;gap:8px;min-width:0"><i style="width:10px;height:10px;border-radius:50%;flex:none;background:${P[i%P.length]}"></i>${esc(c)}</span><span style="white-space:nowrap"><b>${m(v)}</b> <span class="mu">${Math.round(v/exp*100)}%</span></span></div><div class="bar" style="margin-top:6px"><div style="width:${v/exp*100}%;background:${P[i%P.length]}"></div></div></div>`).join('')}`:'<div class="mu" style="text-align:center;margin-top:10px">'+ill('fin')+'В этом месяце расходов нет.</div>'}</div>
+${cf().budgetOn?`<div class="card"><h2>Бюджет по категориям</h2>${EXP.map(c=>{const l=S.bud[c]||0,v=by[c]||0;return`<div style="margin:10px 0"><div style="display:grid;grid-template-columns:1fr 104px 84px;gap:8px;align-items:center"><span>${c}</span><span class="mu" style="text-align:right;white-space:nowrap">${m(v)} из</span><input type="number" value="${l||''}" placeholder="лимит" style="width:84px;padding:4px 6px" onchange="sb('${c}',this.value)"></div><div class="bar" style="margin-top:6px"><div style="width:${l?Math.min(100,v/l*100):0}%;background:${v>l?'var(--bad)':'var(--ok)'}"></div></div></div>`}).join('')}</div>`:''}`}
+
 function addTx(e){e.preventDefault();const f=e.target;const[k,c]=f.c.value.split(':');const a=parseFloat(f.a.value);if(!a)return;
 const d=f.d.value||iso(NOW());S.tx.push({id:Date.now(),k,c,a,cu:f.cu?f.cu.value:(cf().baseCur||'RSD'),d,n:f.n.value});ym=d.slice(0,7);save();R()}
 function delTx(id){S.tx=S.tx.filter(t=>t.id!==id);save();R()}
@@ -864,8 +909,8 @@ const P=['','ocean','sunset','forest'][c.pal||0],T=['','sharp','play','grad','gl
 if(P&&!SK)r.dataset.pal=P;else delete r.dataset.pal;if(T&&!SK)r.dataset.sty=T;else delete r.dataset.sty;
 if(c.accent&&!SK)r.style.setProperty('--ac',c.accent);else r.style.removeProperty('--ac');if(c.dens)r.dataset.den=c.dens;else delete r.dataset.den;if(c.navBar!==0)r.dataset.nav='bar';else delete r.dataset.nav}
 const TL={tod:'☀️ Сегодня',plan:'🗓️ Планы',hab:'✅ Привычки',fin:'💰 Деньги',sob:'🌿 Трезвость',set:'⚙️ Настройки'};
-const SUB={plan:[['wk','Неделя'],['tsk','Задачи'],['goal','Цели'],['wish','Хочу']],hab:[['hab','Привычки'],['hea','Здоровье'],['rcp','Рецепты']],fin:[['fin','Финансы'],['pay','Платежи'],['dbt','Долги']]};
-const GRP={wk:'plan',tsk:'plan',goal:'plan',wish:'plan',hea:'hab',rcp:'hab',pay:'fin',dbt:'fin',bk:'set'};
+const SUB={plan:[['wk','Неделя'],['tsk','Задачи'],['goal','Цели'],['wish','Хочу']],hab:[['hab','Привычки'],['hea','Здоровье'],['rcp','Рецепты']],fin:[['fin','Обзор'],['exp','Расход'],['inc','Доход'],['pay','Платежи'],['dbt','Долги']]};
+const GRP={exp:'fin',inc:'fin',wk:'plan',tsk:'plan',goal:'plan',wish:'plan',hea:'hab',rcp:'hab',pay:'fin',dbt:'fin',bk:'set'};
 const grpOf=t=>GRP[t]||t,lastSub={};
 function goG(t){if(!SUB[t]){go(t);return}const h=cf().hideSub||{},f=SUB[t].find(([k])=>!h[k])||SUB[t][0];go(f[0])}
 function addOpen(k,ttl){addClose();const tp=document.getElementById('tpl-'+k);if(!tp)return;const o=document.createElement('div');o.id='adds';o.style.cssText='position:fixed;left:0;right:0;top:0;bottom:0;z-index:950;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;padding:0 12px calc(15vh + env(safe-area-inset-bottom,0px))';o.onclick=e=>{if(e.target===o)addClose()};o.innerHTML='<div style="width:100%;max-width:520px;max-height:66vh;overflow:auto;background:var(--bg);border:1px solid var(--ln);border-radius:24px;padding:16px 16px 18px;box-shadow:0 14px 44px rgba(0,0,0,.4);overscroll-behavior:contain;animation:addIn .34s cubic-bezier(.25,.8,.3,1) both"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px"><h1 style="margin:0;font-size:22px">'+esc(ttl||ADT[k]||'Добавить')+'</h1><button onclick="addClose()" style="flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--ln);color:var(--tx);font-size:15px;cursor:pointer;padding:0">✕</button></div>'+tp.innerHTML+'</div>';document.body.appendChild(o);lockSync()}
@@ -1016,7 +1061,7 @@ function sst(i){stab=i;sst2=0;R()}
 let rcArm=false;
 function resetCfg(){const b=document.getElementById('rcb');if(!rcArm){rcArm=true;if(b)b.textContent='Точно сбросить? Нажмите ещё раз';setTimeout(()=>{rcArm=false;const x=document.getElementById('rcb');if(x)x.textContent='Сбросить настройки'},4000);return}rcArm=false;snap();S.cfg={};cf();save();R();undoToast('Настройки сброшены',true)}
 const SETTABS=[['☀️ Сегодня',[0,3],'Что показывать на главном экране «Сегодня» и о чём вас предупреждать.'],['✅ Привычки',[1],'Как считаются дни, серии и награды за привычки.'],['📋 Задачи',[2],'Что делать с выполненными задачами и когда вас поздравлять.'],['💰 Деньги',[7,6],'Валюта, курс, платежи и целевой вес.'],['🎨 Вид',[5,4],'Тема, стиль и порядок разделов в правом меню.'],['💾 Данные',[8],'Отмена, копии и сброс настроек.'],['🌿 Трезвость',[9],'Имя в шапке и дата, с которой считаются дни.']];
-const SETG=[['tod','☀️ Сегодня',[['Сегодня',[0,3]]]],['hab','✅ Привычки',[['Привычки',[1],'hab'],['Здоровье',[12,6],'hea'],['Рецепты',[13],'rcp']]],['fin','💰 Деньги',[['Финансы',[7],'fin'],['Платежи',[10],'pay'],['Долги',[11],'dbt']]],['plan','🗓️ Планы',[['Неделя',[],'wk'],['Задачи',[2],'tsk'],['Цели',[14],'goal'],['Хочу',[],'wish']]],['sob','🌿 Трезвость',[['Трезвость',[9]]]],['set','⚙️ Общие',[['Вид',[5,4]],['Данные',[8]],['Копия',[15]]]]];
+const SETG=[['tod','☀️ Сегодня',[['Сегодня',[0,3]]]],['hab','✅ Привычки',[['Привычки',[1],'hab'],['Здоровье',[12,6],'hea'],['Рецепты',[13],'rcp']]],['fin','💰 Деньги',[['Обзор',[7],'fin'],['Расход',[],'exp'],['Доход',[],'inc'],['Платежи',[10],'pay'],['Долги',[11],'dbt']]],['plan','🗓️ Планы',[['Неделя',[],'wk'],['Задачи',[2],'tsk'],['Цели',[14],'goal'],['Хочу',[],'wish']]],['sob','🌿 Трезвость',[['Трезвость',[9]]]],['set','⚙️ Общие',[['Вид',[5,4]],['Данные',[8]],['Копия',[15]]]]];
 function hsub(k,on){const c=cf();c.hideSub=c.hideSub||{};if(on)delete c.hideSub[k];else{const g=grpOf(k),L=SUB[g]||[];if(L.filter(([x])=>x!==k&&!c.hideSub[x]).length===0){toast('Хотя бы одна вкладка должна остаться');R();return}c.hideSub[k]=1}save();R()}
 let sst2=0;
 function Sett(){const p=SettAll().split('<div class="card">');const G=ord().map(k=>SETG.find(g=>g[0]===k)).filter(Boolean);if(!G.some(g=>g[0]===stab))stab=G[0][0];const g=G.find(x=>x[0]===stab);if(sst2>=g[2].length)sst2=0;const sb=g[2][sst2];
