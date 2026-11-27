@@ -1260,7 +1260,7 @@ window.addEventListener('scroll',tbSync,{passive:true});
 let lsT0=0;try{lsT0=+localStorage.getItem('lsT')||0}catch(e){}
 if(S._t&&lsT0&&S._t===lsT0&&score(S)>0){booting=false;R()}else{applyLook();document.body.classList.add('boot');$('#v').innerHTML='<div style="height:70vh;display:flex;align-items:center;justify-content:center"><div style="width:38px;height:38px;border-radius:50%;border:3px solid var(--ln);border-top-color:var(--ac);animation:spin .8s linear infinite"></div></div>';setTimeout(bootDone,4000)}
 initCloud();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator){let rl=false;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{});if(navigator.serviceWorker.controller)navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rl){rl=true;location.reload()}})}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 </script>
 </body>
